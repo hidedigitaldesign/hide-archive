@@ -294,12 +294,13 @@
 
     <!-- ==================== PAGE 2: HOME ==================== -->
     <div id="view-home" class="page-view hidden">
-      <!-- 3. Hero Section (Renders only assets/hero-bg.svg) -->
+      <!-- 3. Hero Section (Renders only assets/hero-bg.jpg) -->
       <section class="w-full bg-[#ebe4d3] overflow-hidden">
         <img
-          src="assets/hero-bg.svg"
+          src="assets/hero-bg.jpg"
           alt="Hide — Haratine Imprints Documenting Erasure"
-          class="w-full h-auto block"
+          class="w-full h-auto max-h-[560px] object-cover object-center block"
+          onerror="handleImgError(this);"
         />
       </section>
 
