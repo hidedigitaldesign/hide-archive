@@ -266,7 +266,7 @@
                 Interactive ArcGIS StoryMap
               </span>
               <a
-                href="https://storymaps.arcgis.com/templates/2237a0c093524133beaa4a5e6e5493de"
+                href="https://storymaps.arcgis.com/stories/d109ead91a4240f2b7a8e7686342c4b8?cover=false"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="font-inter text-sm text-[#a46c4c] hover:text-[#7c4f35] underline underline-offset-4 transition-colors"
@@ -279,7 +279,7 @@
             <!-- Embedded ArcGIS StoryMaps Iframe -->
             <div class="rounded-[14px] overflow-hidden border border-[#e5dfd5] bg-[#f4f1ea]">
               <iframe
-                src="https://storymaps.arcgis.com/templates/2237a0c093524133beaa4a5e6e5493de"
+                src="https://storymaps.arcgis.com/stories/d109ead91a4240f2b7a8e7686342c4b8?cover=false"
                 title="H.I.D.E. Interactive ArcGIS StoryMap"
                 class="w-full h-[500px] md:h-[600px] block"
                 frameborder="0"
@@ -294,101 +294,20 @@
 
     <!-- ==================== PAGE 2: HOME ==================== -->
     <div id="view-home" class="page-view hidden">
-      <!-- 3. Hero Section -->
-      <section class="parchment-hero w-full min-h-[420px] sm:min-h-[470px] flex items-center justify-center px-6 py-16">
-        <!-- Optional Custom Hero Background (assets/hero-bg.jpg or .png) -->
+      <!-- 3. Hero Section (Renders only assets/hero-bg.jpg) -->
+      <section class="w-full bg-[#ebe4d3] overflow-hidden relative">
         <img
+          id="hero-bg-img"
           src="assets/hero-bg.jpg"
-          alt="H.I.D.E. — Haratine Imprints Documenting Erasure"
-          class="hidden absolute inset-0 w-full h-full object-cover object-center z-0"
-          onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.style.display = 'none'; const overlay = document.getElementById('hero-logo-overlay'); if (overlay) overlay.style.display = 'none';"
-          onerror="handleImgError(this);"
+          alt="Hide — Haratine Imprints Documenting Erasure"
+          class="w-full h-auto max-h-[560px] object-cover object-center block relative z-10"
+          onerror="handleImgError(this); document.getElementById('hero-img-status')?.classList.remove('hidden');"
         />
-
-        <!-- Subtle SVG Noise Filter for Parchment Paper Grain -->
-        <svg class="parchment-noise w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <filter id="parchment-grain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0.25" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#parchment-grain)" />
-        </svg>
-
-        <!-- Custom Logo Image (assets/hide-logo.svg, .png, or .jpg) with Inline SVG Fallback -->
-        <div id="hero-logo-overlay" class="relative z-10 w-full max-w-[540px] mx-auto text-center">
-          <img
-            src="assets/hide-logo.svg"
-            alt="H.I.D.E. — Haratine Imprints Documenting Erasure"
-            class="hidden w-full max-w-[520px] h-auto mx-auto"
-            onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.style.display = 'none';"
-            onerror="handleImgError(this);"
-          />
-          <svg viewBox="0 0 540 215" class="w-full h-auto drop-shadow-[0_1px_1px_rgba(66,61,55,0.06)]" role="img" aria-label="Hide — Haratine Imprints Documenting Erasure">
-            <defs>
-              <linearGradient id="hideGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#d29f5e" />
-                <stop offset="50%" stop-color="#c7985d" />
-                <stop offset="100%" stop-color="#b88142" />
-              </linearGradient>
-              <pattern id="wovenLines" width="6" height="6" patternUnits="userSpaceOnUse">
-                <path d="M0 3h6M3 0v6" stroke="#9e6d35" stroke-width="0.35" stroke-opacity="0.28" />
-              </pattern>
-              <linearGradient id="crescentBrown" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#7c5d3f" />
-                <stop offset="100%" stop-color="#5c432b" />
-              </linearGradient>
-            </defs>
-
-            <!-- H -->
-            <g fill="url(#hideGold)">
-              <rect x="64" y="34" width="16" height="126" />
-              <rect x="152" y="34" width="16" height="126" />
-              <rect x="80" y="94" width="72" height="3.2" />
-            </g>
-            <g fill="url(#wovenLines)">
-              <rect x="64" y="34" width="16" height="126" />
-              <rect x="152" y="34" width="16" height="126" />
-            </g>
-
-            <!-- Stylized curved dark-brown crescent 'i' with dot -->
-            <circle cx="215" cy="52" r="7.5" fill="url(#crescentBrown)" />
-            <path
-              d="M 224 72 C 192 84, 190 144, 232 160 C 202 154, 186 106, 224 72 Z"
-              fill="url(#crescentBrown)"
-            />
-
-            <!-- d -->
-            <g fill="url(#hideGold)">
-              <rect x="302" y="22" width="16" height="138" />
-              <path d="M 304 82 C 282 65, 240 70, 228 102 C 216 135, 242 166, 276 161 C 290 159, 300 152, 306 144 L 306 138 C 296 150, 282 155, 268 153 C 245 149, 235 126, 244 102 C 252 79, 280 73, 304 89 Z" />
-            </g>
-            <g fill="url(#wovenLines)">
-              <rect x="302" y="22" width="16" height="138" />
-              <path d="M 304 82 C 282 65, 240 70, 228 102 C 216 135, 242 166, 276 161 C 290 159, 300 152, 306 144 L 306 138 C 296 150, 282 155, 268 153 C 245 149, 235 126, 244 102 C 252 79, 280 73, 304 89 Z" />
-            </g>
-
-            <!-- e -->
-            <g fill="url(#hideGold)">
-              <path d="M 432 135 C 420 154, 396 162, 374 156 C 344 148, 332 118, 344 92 C 356 66, 392 60, 412 78 C 424 89, 424 104, 412 114 C 398 126, 372 130, 353 128 C 358 148, 380 157, 402 151 C 414 147, 424 141, 432 132 Z M 353 121 C 370 122, 392 118, 403 108 C 411 100, 410 88, 401 81 C 387 70, 364 76, 355 96 C 352 104, 351 113, 353 121 Z" />
-            </g>
-            <g fill="url(#wovenLines)">
-              <path d="M 432 135 C 420 154, 396 162, 374 156 C 344 148, 332 118, 344 92 C 356 66, 392 60, 412 78 C 424 89, 424 104, 412 114 C 398 126, 372 130, 353 128 C 358 148, 380 157, 402 151 C 414 147, 424 141, 432 132 Z M 353 121 C 370 122, 392 118, 403 108 C 411 100, 410 88, 401 81 C 387 70, 364 76, 355 96 C 352 104, 351 113, 353 121 Z" />
-            </g>
-
-            <!-- Spaced uppercase serif subtitle -->
-            <text
-              x="270"
-              y="194"
-              text-anchor="middle"
-              fill="#6b6257"
-              font-family="'Cormorant Garamond', Georgia, serif"
-              font-size="12.5"
-              font-weight="600"
-              letter-spacing="3.2"
-            >
-              HARATINE IMPRINTS DOCUMENTING ERASURE
-            </text>
-          </svg>
+        <div
+          id="hero-img-status"
+          class="hidden py-14 px-6 text-center font-inter text-xs sm:text-sm text-[#6d5943] bg-[#ebe4d3]"
+        >
+          Could not load <strong>assets/hero-bg.jpg</strong> (checked .jpg, .svg, .png, .jpeg, .webp). Make sure <code>hero-bg.jpg</code> is uploaded inside the <code>assets/</code> folder and <code>index.html</code> has been redeployed.
         </div>
       </section>
 
@@ -558,15 +477,8 @@
     <div id="view-archive" class="page-view hidden">
       <section class="pt-10 pb-8">
         <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-          <!-- Centered H.I.D.E. Logo Header (uses assets/hide-logo.svg or .png if present) -->
+          <!-- Centered H.I.D.E. Inline SVG Logo Header -->
           <div class="w-full max-w-[420px] mx-auto mb-10 text-center">
-            <img
-              src="assets/hide-logo.svg"
-              alt="H.I.D.E. — Haratine Imprints Documenting Erasure"
-              class="hidden w-full h-auto mx-auto"
-              onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.style.display = 'none';"
-              onerror="handleImgError(this);"
-            />
             <svg viewBox="0 0 540 215" class="w-full h-auto" role="img" aria-label="Hide — Haratine Imprints Documenting Erasure">
               <g fill="#c7985d">
                 <rect x="64" y="34" width="16" height="126" />
@@ -892,13 +804,6 @@
           aria-label="H.I.D.E. Home"
           class="inline-block w-[165px] cursor-pointer text-left"
         >
-          <img
-            src="assets/hide-logo.svg"
-            alt="H.I.D.E."
-            class="hidden w-full h-auto"
-            onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.style.display = 'none';"
-            onerror="handleImgError(this);"
-          />
           <svg viewBox="0 0 540 215" class="w-full h-auto" aria-hidden="true">
             <g fill="#c7985d">
               <rect x="64" y="34" width="16" height="126" />
@@ -1655,6 +1560,7 @@
           }
         }
       },
+      /*
       {
         id: "mauritania-1",
         image: "assets/archive/mauritania-mosque.jpg",
@@ -1742,6 +1648,7 @@
           }
         }
       },
+      */
       {
         id: "brakna-1",
         image: "assets/archive/brakna-1.jpg",
@@ -2056,14 +1963,14 @@
         tags: ["slavery", "women", "children"],
         en: {
           title: "MAURITANIA (3)",
-          season: "SUMMER 2026",
+          season: "FALL 2026",
           summary:
             "The Participant primarily discusses the details of her work as a human rights activist in Mauritania working for SOS Esclaves, a prominent anti-slavery organization, and the human rights issues she sees in Mauritania, especially those concerning women and girls. She said she is from the Haratine Community and a member of a Haratine lineage that was formerly enslaved, though she has never been enslaved herself.",
           meta: "Female • Age Not Provided • Haratine Participant"
         },
         fr: {
           title: "MAURITANIE (3)",
-          season: "ÉTÉ 2026",
+          season: "AUTOMNE 2026",
           summary:
             "La participante évoque principalement son travail de militante des droits humains en Mauritanie au sein de SOS Esclaves, une organisation anti-esclavagiste de premier plan, ainsi que les violations des droits humains qu’elle observe, en particulier celles qui touchent les femmes et les filles. Elle appartient à la communauté haratine et est issue d’une lignée anciennement réduite en esclavage, bien qu’elle n’ait jamais été asservie elle-même.",
           meta: "Femme • Âge non communiqué • Participante haratine"
@@ -2071,11 +1978,11 @@
         fullEntry: {
           en: {
             displayTitle: "Mauritania (3)",
-            seasonLabel: "Summer 2026",
+            seasonLabel: "Fall 2026",
             pullQuote:
               "“… Lack of education is a major reason slavery still exists because people don’t know their rights.”",
             region: "Mauritania",
-            interviewDate: "Summer 2026",
+            interviewDate: "Fall 2026",
             participantProfile: "Anonymous • Female • Age Not Provided • Haratine Participant",
             facilitationNote:
               "*This interview was facilitated in 2026 through SOS-Esclaves with assistance from the Mauritanian Network for Human Rights in the U.S. (MNHRUS)",
@@ -2103,11 +2010,11 @@
           },
           fr: {
             displayTitle: "Mauritanie (3)",
-            seasonLabel: "Été 2026",
+            seasonLabel: "Automne 2026",
             pullQuote:
               "« … Le manque d’éducation est l’une des principales raisons pour lesquelles l’esclavage existe encore, car les gens ne connaissent pas leurs droits. »",
             region: "Mauritanie",
-            interviewDate: "Été 2026",
+            interviewDate: "Automne 2026",
             participantProfile: "Anonyme • Femme • Âge non communiqué • Participante haratine",
             facilitationNote:
               "*Cet entretien a été facilité en 2026 par SOS-Esclaves avec le soutien du Mauritanian Network for Human Rights in the U.S. (MNHRUS)",
@@ -2159,8 +2066,8 @@
         bg: "#e6dccb",
         textColor: "#634c33",
         bio: {
-          en: "Kajal Khandelwal is an International Development Studies Major and Digita Humanities Minor at UCLA. Khandelwal is passionate about human rights advocacy. She previously interned at the Suffolk County Human Rights Commission in New York, where she created an interactive map tour exploring the connectivity between the commission and other human rights bodies in the U.S. and globally.",
-          fr: "Kajal Khandelwal suit une majeure en études du développement international et une mineure en humanités numériques à l’UCLA. Elle se passionne pour la défense des droits humains. Elle a effectué un stage au sein de la Commission des droits humains du comté de Suffolk, dans l’État de New York, où elle a conçu une carte interactive illustrant les liens entre cette commission et d’autres organismes de défense des droits humains, aux États-Unis comme à l’échelle internationale."
+          en: "Kajal Khandelwal is a second-year International Development Studies Major and Digital Humanities Minor at UCLA. Khandelwal is passionate about human rights documentation work, evidence collection to advance legal efforts, and human rights advocacy. She previously interned at the Suffolk County Human Rights Commission in New York, where she created an interactive map tour exploring the connectivity between the commission and other human rights bodies in the U.S. and globally.",
+          fr: "Kajal Khandelwal est étudiante en deuxième année à l’UCLA, où elle suit une majeure en études du développement international et une mineure en humanités numériques. Elle se passionne pour la documentation des droits humains, la collecte de preuves visant à soutenir des démarches juridiques, ainsi que pour le plaidoyer en faveur des droits humains. Auparavant, elle a effectué un stage au sein de la Commission des droits humains du comté de Suffolk, dans l’État de New York ; elle y a conçu une carte interactive explorant les liens entre cette commission et d’autres organismes de défense des droits humains, tant aux États-Unis qu’à l’échelle internationale."
         }
       },
       {
@@ -2171,8 +2078,8 @@
         bg: "#dfd7ca",
         textColor: "#574837",
         bio: {
-          en: "Maria is a Public Affairs and Data Science double-major at UCLA. She is passionate about using data to advance social justice.",
-          fr: "Maria poursuit une double licence en affaires publiques et en science des données à UCLA. Elle est passionnée par l’utilisation des données pour faire progresser la justice sociale."
+          en: "Maria Zhang is a Public Affairs and Data Science double-major at UCLA. She is passionate about using data to advance social justice. At H.I.D.E. she maintains the digital archive and creates data visualizations for various publications.",
+          fr: "Maria Zhang suit un double cursus en affaires publiques et en science des données à l’UCLA. Elle a à cœur d’utiliser les données pour faire progresser la justice sociale. Au sein de H.I.D.E., elle gère les archives numériques et réalise des visualisations de données pour diverses publications."
         }
       },
       {
@@ -2183,8 +2090,8 @@
         bg: "#e4d8c5",
         textColor: "#5e4933",
         bio: {
-          en: "Jaden Thacker is a History major and French minor at UCLA. He currently studies francophone West Africa, focusing on the post-colonial education systems. He is interested in digital archival practice and ethics. He has previously interned as a digitisation technician. At H.I.D.E., he is a translator, interviewer, researcher, and archivist.",
-          fr: "Jaden Thacker suit une majeure en histoire et une mineure en français à l’UCLA. Il étudie actuellement l’Afrique de l’Ouest francophone, en se concentrant sur les systèmes éducatifs postcoloniaux. Il s’intéresse aux pratiques et à l’éthique liées aux archives numériques. Il a précédemment effectué un stage en tant que technicien en numérisation. Au sein de H.I.D.E., il occupe les rôles de traducteur, d’enquêteur, de chercheur et d’archiviste."
+          en: "Jaden Lee Thacker is a History major and French minor at UCLA. He currently studies francophone West Africa, focusing on post-colonial education systems. He is interested in digital archival practice and ethics and has previously interned as a digitisation technician. At H.I.D.E., he is a translator, interviewer, researcher, and archivist.",
+          fr: "Jaden Lee Thacker suit un cursus principal en histoire et un cursus secondaire en français à l’UCLA. Il étudie actuellement l’Afrique de l’Ouest francophone, en se concentrant sur les systèmes éducatifs postcoloniaux. Il s’intéresse aux pratiques et à l’éthique liées aux archives numériques ; il a par ailleurs effectué un stage en tant que technicien en numérisation. Au sein de H.I.D.E., il intervient en tant que traducteur, enquêteur, chercheur et archiviste."
         }
       },
       {
@@ -2195,8 +2102,8 @@
         bg: "#e2d9cb",
         textColor: "#5a4936",
         bio: {
-          en: "Michael Stecko is a recent graduate of UCLA where he double majored in Comparative Literature and English. He plans on studying Comparative Literature in graduate school with an emphasis on African literature. He is proficient in French and desires to pursue a career involving translation. At H.I.D.E., he is a translator and cultural researcher",
-          fr: "Michael Stecko est récemment diplômé de l’UCLA, où il a suivi un double cursus en littérature comparée et en anglais. Il prévoit de poursuivre des études supérieures en littérature comparée, en se spécialisant dans la littérature africaine. Il maîtrise le français et souhaite orienter sa carrière vers le domaine de la traduction. Au sein de H.I.D.E., il occupe les fonctions de traducteur et de chercheur en études culturelles."
+          en: "Michael Stecko is a recent graduate of UCLA, where he double majored in Comparative Literature and English. He plans on studying Comparative Literature in graduate school, with an emphasis on African literature. He is proficient in French and desires to pursue a career involving translation. At H.I.D.E., he is a translator and a cultural researcher.",
+          fr: "Michael Stecko est récemment diplômé de l’UCLA, où il a suivi un double cursus en littérature comparée et en anglais. Il prévoit de poursuivre des études supérieures en littérature comparée, en se spécialisant dans la littérature africaine. Il maîtrise le français et souhaite orienter sa carrière vers le domaine de la traduction. Au sein de H.I.D.E., il exerce les fonctions de traducteur et de chercheur en études culturelles."
         }
       },
       {
@@ -2219,8 +2126,8 @@
         bg: "#e6dac8",
         textColor: "#634c33",
         bio: {
-          en: "Insert Bio",
-          fr: "Insert Bio"
+          en: "Amanda Salazar is a Public Affairs and Education and Social Transformation double-major at UCLA. She is interested in how partnerships amongst organizations and people can give rise to positive progress in social movements. She has previously collaborated on a business and marketing strategy team to develop an executive recommendation and pitch built on public market research. At H.I.D.E., she builds connections across organizations and works on digital communications.",
+          fr: "Amanda Salazar suit un double cursus en Affaires publiques ainsi qu’en Éducation et transformation sociale à l’UCLA. Elle s’intéresse à la manière dont les partenariats entre organisations et individus peuvent favoriser des avancées positives au sein des mouvements sociaux. Elle a par ailleurs collaboré, au sein d’une équipe dédiée à la stratégie commerciale et marketing, à l’élaboration de recommandations stratégiques et de présentations fondées sur des études de marché. Au sein de H.I.D.E., elle tisse des liens entre différentes organisations et travaille sur la communication numérique."
         }
       },
       {
@@ -2450,6 +2357,67 @@
       activeArchiveTag = tag || "all";
       renderArchiveFilters();
       renderArchiveGrid();
+    }
+
+    // Check if the History API can safely update clean path URLs (disabled on file:// or sandboxed iframes)
+    const canUseHistoryPath = (() => {
+      try {
+        return (
+          window.location.protocol.startsWith("http") &&
+          window.location.origin !== "null" &&
+          typeof window.history.pushState === "function"
+        );
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    // Resolve a URL path (e.g. "/brakna-gorgol-1") or hash (e.g. "#/brakna-gorgol-1") to a page or experience ID
+    function resolveRoute() {
+      const hashRoute = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "").trim();
+      const rawPath = window.location.pathname.replace(/^\/+|\/+$/g, "").trim();
+      const pathParts = rawPath ? rawPath.split("/") : [];
+      const lastSegment = pathParts[pathParts.length - 1] || "";
+      const route = hashRoute || (lastSegment === "index.html" ? "" : lastSegment);
+
+      if (!route || route === "home") {
+        return { pageId: "home" };
+      }
+
+      const validPages = ["haratine-today", "map", "archive", "collaborators", "tribute"];
+      if (validPages.includes(route)) {
+        return { pageId: route };
+      }
+
+      const matchedEntry = archiveEntries.find((item) => item.id === route);
+      if (matchedEntry) {
+        return { pageId: "experience", entryId: matchedEntry.id };
+      }
+
+      return { pageId: "home" };
+    }
+
+    // Update the browser URL bar to match the active page or experience (e.g. /brakna-gorgol-1)
+    function updateBrowserUrl(pageId, entryId, replace = false) {
+      const slug =
+        pageId === "experience" && entryId
+          ? entryId
+          : pageId === "home"
+            ? ""
+            : pageId;
+
+      if (canUseHistoryPath) {
+        const targetPath = slug ? `/${slug}` : "/";
+        if (window.location.pathname !== targetPath) {
+          const method = replace ? "replaceState" : "pushState";
+          window.history[method]({ pageId, entryId: entryId || null }, "", targetPath);
+        }
+      } else {
+        const targetHash = slug ? `#/${slug}` : "#/";
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        }
+      }
     }
 
     // Apply selected language across all static and dynamic views
@@ -2683,10 +2651,10 @@
       });
     }
 
-    function openExperiencePage(entryId) {
+    function openExperiencePage(entryId, options = {}) {
       activeExperienceId = entryId;
       renderExperiencePage();
-      switchPage("experience");
+      switchPage("experience", options);
     }
 
     // Toast notification helper
@@ -2790,7 +2758,8 @@
     }
 
     // Page switching helper
-    function switchPage(pageId) {
+    function switchPage(pageId, options = {}) {
+      const { updateUrl = true, replaceUrl = false } = options;
       const views = document.querySelectorAll(".page-view");
       views.forEach((v) => v.classList.add("hidden"));
 
@@ -2822,6 +2791,10 @@
         }
       });
 
+      if (updateUrl) {
+        updateBrowserUrl(pageId, pageId === "experience" ? activeExperienceId : null, replaceUrl);
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2829,7 +2802,34 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderTeamGrid();
       applyLanguage(currentLang);
-      switchPage("home");
+
+      // Load initial view from the current URL (e.g. /brakna-gorgol-1, /archive, or /)
+      const initialRoute = resolveRoute();
+      if (initialRoute.pageId === "experience" && initialRoute.entryId) {
+        openExperiencePage(initialRoute.entryId, { updateUrl: false });
+      } else {
+        switchPage(initialRoute.pageId, { updateUrl: false });
+      }
+
+      // Keep page in sync with browser Back / Forward buttons
+      window.addEventListener("popstate", () => {
+        const route = resolveRoute();
+        if (route.pageId === "experience" && route.entryId) {
+          openExperiencePage(route.entryId, { updateUrl: false });
+        } else {
+          switchPage(route.pageId, { updateUrl: false });
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        if (canUseHistoryPath) return;
+        const route = resolveRoute();
+        if (route.pageId === "experience" && route.entryId) {
+          openExperiencePage(route.entryId, { updateUrl: false });
+        } else {
+          switchPage(route.pageId, { updateUrl: false });
+        }
+      });
 
       // Experience sub-header buttons: Back to Archive, Previous & Next Experience
       document.getElementById("exp-back-archive-btn")?.addEventListener("click", () => {
