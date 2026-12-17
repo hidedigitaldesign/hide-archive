@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>H.I.D.E. — Haratine Imprints Documenting Erasure</title>
+  <script>
+    (function () {
+      var l = window.location;
+      if (l.pathname === "/" || l.pathname === "/index.html") return;
+      var normalizedPath = l.pathname.replace(/\/+$/, "") || "/";
+      var target = l.origin + "/?p=" + encodeURIComponent(normalizedPath + l.search + l.hash);
+      l.replace(target);
+    })();
+  </script>
+</head>
+<body></body>
+</html>
